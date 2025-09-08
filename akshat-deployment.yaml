@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: akshat-deployment
+  namespace: akshat
+  labels:
+    app: akshat-nginx-dp
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: akshat-nginx-dp
+  template:
+    metadata:
+      labels:
+        app: akshat-nginx-dp    
+    spec:
+      containers:
+        - name: akshat-nginx
+          image: nginx:1.21.3
+          ports:
+          - containerPort: 80

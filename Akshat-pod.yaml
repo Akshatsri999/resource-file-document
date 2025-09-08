@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: akshat-pod
+  namespace: akshat
+  labels:
+    app: akshat-nginx
+spec:
+  containers:
+  - name: akshat-ngnix
+    image: nginx:latest
+    ports:
+      - containerPort: 80

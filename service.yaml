@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Akshat
+metadata:
+  name: basic-service
+  namespace: akshat
+spec:
+  selector:
+    app: basic
+  ports:
+    - protocol: TCP
+      port: 82 #svc port number and its our wish
+      targetPort: 3000 # container port number and we shouldn't change it
+  type: ClusterIP

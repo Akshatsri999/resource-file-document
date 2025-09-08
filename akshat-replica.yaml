@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: akshat-replica
+  namespace: akshat
+  labels:
+    app: akshat-nginx-rs
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: akshat-nginx-rs
+  template:
+    metadata:
+      labels:
+        app: akshat-nginx-rs
+    spec:
+      containers:
+        - name: akshat-user-rs
+          image: nginx:latest
+          ports: 
+          - containerPort: 80

@@ -1,0 +1,11 @@
+
+replicaCount: 2
+
+image:
+  repository: my-dev-app
+  tag: 1.0.0
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
